@@ -4,7 +4,7 @@
 #
 
 # Inherit from those products. Most specific first.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from device makefile.
@@ -22,8 +22,8 @@ PRODUCT_MODEL := RMX3085
 PRODUCT_GMS_CLIENTID_BASE := android-realme
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=realme/RMX3085/RMX3085L1:13/SP1A.210812.016/R.1913398-178f6:user/release-keys \
-    DeviceName=RMX3085L1 \
-    DeviceProduct=RMX3085 \
-    SystemDevice=RMX3085L1 \
-    SystemName=RMX3085
+    TARGET_DEVICE=RMX3085L1 \
+    PRODUCT_NAME=RMX3085 \
+    PRIVATE_BUILD_DESC="RMX3085-user 13 SP1A.210812.016 R.1913398-178f6 release-keys"
+
+BUILD_FINGERPRINT := realme/RMX3085/RMX3085L1:13/SP1A.210812.016/R.1913398-178f6:user/release-keys

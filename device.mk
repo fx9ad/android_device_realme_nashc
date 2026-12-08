@@ -18,7 +18,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_PACKAGES += \
     android.hardware.audio@7.0-impl:32 \
     android.hardware.audio.effect@7.0-impl:32 \
-    android.hardware.audio.service_32
+    android.hardware.audio.service.mediatek
 
 PRODUCT_PACKAGES += \
     audio.bluetooth.default:32 \
@@ -55,7 +55,7 @@ PRODUCT_PACKAGES += \
 
 # DRM
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
+    android.hardware.drm@1.4-service.clearkey
 
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -68,8 +68,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.3-service.oplus
 
-$(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
-
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
@@ -77,8 +75,9 @@ PRODUCT_PACKAGES += \
 
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health-service.mediatek \
-    android.hardware.health-service.mediatek-recovery
+    android.hardware.health@2.1-impl \
+    android.hardware.health@2.1-impl.recovery \
+    android.hardware.health@2.1-service
 
 # IMS
 PRODUCT_COPY_FILES += \
@@ -88,7 +87,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/mediatek-ims-base.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/mediatek-ims-base.xml \
     $(LOCAL_PATH)/configs/permissions/mediatek-ims-common.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/mediatek-ims-common.xml
 
+ifeq ($(WITH_OPLUS_CAMERA),true)
 $(call inherit-product, hardware/oplus/oplus-fwk/oplus-fwk.mk)
+endif
 
 # Lights
 PRODUCT_PACKAGES += \
@@ -98,17 +99,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/oplus_chg/battery/mmi_charging_enable)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-
 # LiveDisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay-service.sysfs
-
-$(call soong_config_set_bool,livedisplay_sysfs,enable_af,false)
-$(call soong_config_set,livedisplay_sysfs,af_path,/sys/kernel/oplus_display/dimlayer_bl_en)
-$(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
-$(call soong_config_set,livedisplay_sysfs,se_path,/sys/kernel/oplus_display/hbm)
+    vendor.lineage.livedisplay@2.1-service.oplus
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/seccomp/,$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy) \
@@ -121,7 +114,7 @@ PRODUCT_COPY_FILES += \
 
 # NFC
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp \
+    android.hardware.nfc@1.2-service \
     com.android.nfc_extras \
     Tag
 
@@ -134,15 +127,8 @@ PRODUCT_COPY_FILES += \
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
-# Nashc SystemUI layout overrides
-PRODUCT_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-buildtime
-
-PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-buildtime
 PRODUCT_PACKAGES += \
     ApertureOverlayNashc \
-    DeviceAsWebcamOverlayNashc \
     FrameworksResOverlayNashc \
     LineageSDKOverlayNashc \
     LineageSystemUIOverlayNashc \
@@ -197,20 +183,11 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.power-service.mediatek-libperfmgr \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
-
-# Power Off Alarm
-PRODUCT_PACKAGES += \
-    PowerOffAlarm
-
-# Preloader Update
-PRODUCT_PACKAGES += \
-    create_pl_dev \
-    create_pl_dev.recovery
 
 # Properties
 include $(LOCAL_PATH)/vendor_logtag.mk
@@ -258,7 +235,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
-    hardware/mediatek/libmtkperf_client \
     hardware/oplus
 
 # Sound Trigger
@@ -267,19 +243,19 @@ PRODUCT_PACKAGES += \
 
 # Thermal
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.mediatek
+    android.hardware.thermal@2.0.vendor \
+    android.hardware.thermal@1.0-impl
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # Touch
 PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.oplus
+    vendor.lineage.touch@1.0-service.oplus
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.mediatek \
-    android.hardware.usb.gadget-service.mediatek
+    android.hardware.usb@1.3-service-mediatekv2
 
 # Vibrator
 PRODUCT_PACKAGES += \
@@ -291,10 +267,10 @@ PRODUCT_PACKAGES += \
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
-    libwifi-hal-wrapper:64 \
+    android.hardware.wifi@1.0-service-lazy \
     wpa_supplicant \
     hostapd \
-    android.hardware.wifi-service
+    libwifi-hal-mt66xx
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
@@ -304,14 +280,8 @@ $(call inherit-product, vendor/realme/nashc/nashc-vendor.mk)
 
 # Legacy 4.19 kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-PRODUCT_ENABLE_UFFD_GC := false
-
-# Android 13 MediaTek RIL compatibility
-PRODUCT_PACKAGES += \
-    libbinder-v33 \
-    libutils-v33
 
 # Optional OplusCamera standalone port
-ifneq ($(WITH_OPLUS_CAMERA),false)
+ifeq ($(WITH_OPLUS_CAMERA),true)
 $(call inherit-product-if-exists, vendor/realme/nashc-opluscamera/nashc-opluscamera.mk)
 endif

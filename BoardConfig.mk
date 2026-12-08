@@ -21,12 +21,6 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a55
 
-# Enable 64-bit for non-zygote.
-ZYGOTE_FORCE_64 := true
-
-# Force any prefer32 targets to be compiled as 64 bit.
-IGNORE_PREFER32_ON_DEVICE := true
-
 # Assert
 TARGET_OTA_ASSERT_DEVICE := RMX3085L1,RMX3085,nashc
 
@@ -69,8 +63,7 @@ BOARD_INCLUDE_RECOVERY_DTBO := true
 # HIDL
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
-    hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
+    $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
 # Kernel
 TARGET_KERNEL_ARCH := arm64
@@ -78,7 +71,7 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/realme/nashc
 TARGET_KERNEL_CONFIG := nashc_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_CLANG_VERSION := r450784d
 TARGET_KERNEL_NO_GCC := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
@@ -138,10 +131,16 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 BOOT_SECURITY_PATCH := 2024-01-05
 VENDOR_SECURITY_PATCH := 2024-07-05
 
+# Lineage Health
+TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/oplus_chg/battery/mmi_charging_enable
+
 # Touch
 SOONG_CONFIG_NAMESPACES += OPLUS_LINEAGE_TOUCH_HAL
 SOONG_CONFIG_OPLUS_LINEAGE_TOUCH_HAL := INCLUDE_DIR
 SOONG_CONFIG_OPLUS_LINEAGE_TOUCH_HAL_INCLUDE_DIR := $(DEVICE_PATH)/touch/include
+
+# UDFPS
+TARGET_SURFACEFLINGER_UDFPS_LIB := //hardware/oplus:libudfps_extension.oplus
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
@@ -201,6 +200,6 @@ include vendor/realme/nashc/BoardConfigVendor.mk
 NEED_AIDL_NDK_PLATFORM_BACKEND := true
 
 # Optional OplusCamera standalone port
-ifneq ($(WITH_OPLUS_CAMERA),false)
+ifeq ($(WITH_OPLUS_CAMERA),true)
 -include vendor/realme/nashc-opluscamera/BoardConfigOplusCamera.mk
 endif
