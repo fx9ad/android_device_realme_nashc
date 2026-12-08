@@ -196,9 +196,6 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 # Inherit the proprietary files
 include vendor/realme/nashc/BoardConfigVendor.mk
 
-# Legacy proprietary blobs require AIDL ndk_platform libraries
-NEED_AIDL_NDK_PLATFORM_BACKEND := true
-
 # Optional OplusCamera standalone port
 ifeq ($(WITH_OPLUS_CAMERA),true)
 -include vendor/realme/nashc-opluscamera/BoardConfigOplusCamera.mk
