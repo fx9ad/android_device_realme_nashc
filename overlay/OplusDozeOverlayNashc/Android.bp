@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "OplusDozeOverlayNashc",
+    resource_dirs: ["res"],
+    system_ext_specific: true,
+}

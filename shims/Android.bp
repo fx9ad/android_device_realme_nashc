@@ -1,0 +1,11 @@
+cc_library_shared {
+    name: "libmediamuxer_shim",
+    srcs: ["libmediamuxer_shim.cpp"],
+    shared_libs: [
+        "libstagefright",
+        "libstagefright_foundation",
+        "libutils",
+    ],
+    system_ext_specific: true,
+    compile_multilib: "64",
+}

@@ -8,3 +8,6 @@ allow vendor_init vendor_sysfs_otg_switch:file w_file_perms;
 
 get_prop(vendor_init, vendor_variant_prop)
 set_prop(vendor_init, system_sensors_als_prop)
+allow vendor_init thermal_link_device:dir r_dir_perms;
+allow vendor_init thermal_link_device:lnk_file r_file_perms;
+set_prop(vendor_init, vendor_thermal_prop)

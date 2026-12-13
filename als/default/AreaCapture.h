@@ -7,7 +7,9 @@
 #pragma once
 
 #include <aidl/vendor/lineage/oplus_als/BnAreaCapture.h>
+#include <binder/IBinder.h>
 #include <ui/Rect.h>
+#include <utils/StrongPointer.h>
 
 namespace aidl {
 namespace vendor {

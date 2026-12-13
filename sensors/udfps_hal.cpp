@@ -162,6 +162,8 @@ static int udfps_poll(struct sensors_poll_device_t* dev, sensors_event_t* data, 
     data->timestamp = ::android::elapsedRealtimeNano();
     data->data[0] = fod_x;
     data->data[1] = fod_y;
+    data->data[3] = 10.0f;
+    data->data[4] = 10.0f;
 
     return 1;
 }

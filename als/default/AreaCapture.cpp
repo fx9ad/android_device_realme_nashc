@@ -7,7 +7,6 @@
 #include "AreaCapture.h"
 
 #include <android-base/properties.h>
-#include <gui/AidlUtil.h>
 #include <gui/SurfaceComposerClient.h>
 #include <gui/SyncScreenCaptureListener.h>
 #include <ui/DisplayState.h>
@@ -22,8 +21,6 @@ using android::sp;
 using android::SurfaceComposerClient;
 using android::SyncScreenCaptureListener;
 using android::base::GetProperty;
-using android::gui::ScreenCaptureResults;
-using android::gui::aidl_utils::toARect;
 using android::ui::PixelFormat;
 
 namespace aidl {
@@ -55,11 +52,11 @@ sp<IBinder> AreaCapture::getInternalDisplayToken() {
 ndk::ScopedAStatus AreaCapture::getAreaBrightness(AreaRgbCaptureResult* _aidl_return) {
     DisplayCaptureArgs displayCaptureArgs;
     displayCaptureArgs.displayToken = getInternalDisplayToken();
-    displayCaptureArgs.captureArgs.pixelFormat = ::android::PIXEL_FORMAT_RGBA_8888;
-    displayCaptureArgs.captureArgs.sourceCrop = toARect(m_screenshot_rect);
+    displayCaptureArgs.pixelFormat = PixelFormat::RGBA_8888;
+    displayCaptureArgs.sourceCrop = m_screenshot_rect;
     displayCaptureArgs.width = m_screenshot_rect.getWidth();
     displayCaptureArgs.height = m_screenshot_rect.getHeight();
-    displayCaptureArgs.captureArgs.secureLayerMode = ::android::gui::SecureLayerMode::Capture;
+    displayCaptureArgs.captureSecureLayers = true;
 
     sp<SyncScreenCaptureListener> captureListener = new SyncScreenCaptureListener();
     if (ScreenshotClient::captureDisplay(displayCaptureArgs, captureListener) !=
@@ -69,8 +66,8 @@ ndk::ScopedAStatus AreaCapture::getAreaBrightness(AreaRgbCaptureResult* _aidl_re
     }
 
     auto captureResults = captureListener->waitForResults();
-    if (!captureResults.fenceResult.ok()) {
-        ALOGE("Fence result error");
+    if (captureResults.result != ::android::NO_ERROR) {
+        ALOGE("Capture result error");
         return ndk::ScopedAStatus::fromServiceSpecificError(-1);
     }
 

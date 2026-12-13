@@ -22,4 +22,13 @@
 
     <!-- Pixel pitch of the device. um/px -->
     <item name="pixel_pitch" format="float" type="dimen">64.64</item>
+    <bool name="doze_long_press_uses_prox">false</bool>
+    <!-- Black out top cutout strip when front camera opens (reduces halo in 3rd-party apps) -->
+    <bool name="config_enableDisplayCutoutProtection">true</bool>
+    <string name="config_protectedCameraId" translatable="false">1</string>
+    <string name="config_cameraProtectionExcludedPackages" translatable="false"></string>
+    <string name="config_frontBuiltInDisplayCutoutProtection" translatable="false">M 0,0 L 1080,0 L 1080,115 L 0,115 Z</string>
+
+    <!-- Radius of UDFPS enrollment progress bar in px -->
+    <integer name="config_udfpsEnrollProgressBar">104</integer>
 </resources>

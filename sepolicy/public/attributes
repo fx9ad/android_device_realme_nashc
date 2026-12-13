@@ -1,1 +1,6 @@
-hal_attribute(lineage_oplus_als)
+attribute hal_lineage_oplus_als;
+expandattribute hal_lineage_oplus_als true;
+attribute hal_lineage_oplus_als_client;
+expandattribute hal_lineage_oplus_als_client true;
+attribute hal_lineage_oplus_als_server;
+expandattribute hal_lineage_oplus_als_server false;

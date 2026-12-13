@@ -16,3 +16,4 @@ vendor.debug.tpi.                  u:object_r:vendor_oplus_prop:s0
 
 # NFC
 ro.vendor.device.variant           u:object_r:vendor_variant_prop:s0
+vendor.thermal.                           u:object_r:vendor_thermal_prop:s0

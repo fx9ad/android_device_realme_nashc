@@ -206,11 +206,11 @@ ro.vendor.md_auto_setup_ims=1
 ro.vendor.mtk_data_config=1
 
 # LMKD
-ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_heaviest_task=false
 ro.lmk.use_psi=true
 ro.lmk.use_minfree_levels=false
-ro.lmk.thrashing_limit_decay=50
-ro.lmk.downgrade_pressure=30
+ro.lmk.thrashing_limit_decay=25
+ro.lmk.downgrade_pressure=50
 
 # Sensors
 ro.vendor.mtk.sensor.support=yes
@@ -256,3 +256,9 @@ ro.vendor.wifi.sap.interface=ap0
 ro.zram.mark_idle_delay_mins=60
 ro.zram.first_wb_delay_mins=1440
 ro.zram.periodic_wb_delay_hours=24
+ro.lmk.psi_partial_stall_ms=120
+ro.lmk.psi_complete_stall_ms=300
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.thrashing_limit=60
+ro.lmk.swap_util_max=95
+ro.lmk.kill_timeout_ms=150

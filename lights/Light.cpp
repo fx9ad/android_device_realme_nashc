@@ -74,8 +74,9 @@ static inline uint32_t scaleBrightness(uint32_t brightness, uint32_t maxBrightne
     if (brightness == 0) {
         return 0;
     }
-
-    return (brightness - 1) * (maxBrightness - 1) / (0xFF - 1) + 1;
+    uint32_t val = (brightness - 1) * (maxBrightness - 1) / (0xFF - 1) + 1;
+    uint32_t minVal = maxBrightness >= 2047 ? 6 * maxBrightness / 2047 : 1;
+    return val < minVal ? minVal : val;
 }
 
 static inline uint32_t getScaledBrightness(const HwLightState& state, uint32_t maxBrightness) {

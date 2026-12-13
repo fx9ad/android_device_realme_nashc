@@ -46,7 +46,7 @@ Return<bool> SunlightEnhancement::isEnabled() {
 }
 
 Return<bool> SunlightEnhancement::setEnabled(bool enabled) {
-    return WriteStringToFile(std::to_string(enabled), kHbmPath, true);
+    return WriteStringToFile(enabled ? "3" : "0", kHbmPath, true);
 }
 
 }  // namespace implementation
