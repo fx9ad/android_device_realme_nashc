@@ -39,5 +39,5 @@
         <item>249,74</item>
         <item>255,69</item>
     </string-array>
-    <integer name="config_udfpsDimmingDisableDelay">100</integer>
+    <integer name="config_udfpsDimmingDisableDelay">30</integer>
 </resources>
